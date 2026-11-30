@@ -1,6 +1,7 @@
 'use client';
 
 import { useEffect, useState } from 'react';
+import Image from 'next/image';
 import Link from 'next/link';
 import { LogoutButton } from './LogoutButton';
 import { useUser } from '@/context/UserContext';
@@ -50,17 +51,29 @@ export default function Header() {
 
 	return (
 		<header className="fixed top-0 left-0 z-50 font-bold text-white w-full h-header underline-offset-4 flex flex-col">
-			<nav className="flex items-center justify-between w-[90%] h-3/4 m-auto px-5 md:px-12 bg-theme-sub/80 backdrop-blur-md rounded-full border border-white/10 shadow-lg">
+			<nav className="flex items-center justify-between w-[90%] h-3/4 m-auto px-4 md:px-12 bg-[var(--portfolio-bamboo)] rounded-full border border-white/10 shadow-lg">
 				<Link
-					className="text-3xl font-parisienne md:text-4xl lg:text-5xl"
+					className="inline-flex min-h-11 min-w-11 shrink-0 items-center justify-center gap-3 rounded-md font-parisienne focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-theme md:text-4xl lg:text-5xl"
 					href="/#banner"
+					aria-label="SH Portfolio — Home"
 				>
-					SH
-					<span className="hidden md:inline">&nbsp;Portfolio</span>
+					<Image src="/icon.svg" alt="" width={32} height={32} />
+					<span className="hidden whitespace-nowrap md:inline">
+						SH Portfolio
+					</span>
 				</Link>
-				<ul className="flex items-center gap-3 md:gap-5 text-base">
+				<ul className="flex items-center gap-1 md:gap-5 text-base">
 					<li>
-						<Link className={navLinkClass('info')} href="/#info">
+						<Link
+							className={navLinkClass('info')}
+							href="/#info"
+							aria-label="Info"
+							aria-current={
+								activeSection === 'info'
+									? 'location'
+									: undefined
+							}
+						>
 							<span className="hidden md:inline">Info</span>
 							<svg
 								className="w-6 h-6 stroke-2 md:hidden stroke-current fill-transparent"
@@ -79,6 +92,12 @@ export default function Header() {
 						<Link
 							className={navLinkClass('skills')}
 							href="/#skills"
+							aria-label="Skills"
+							aria-current={
+								activeSection === 'skills'
+									? 'location'
+									: undefined
+							}
 						>
 							<span className="hidden md:inline">Skills</span>
 							<svg
@@ -98,6 +117,12 @@ export default function Header() {
 						<Link
 							className={navLinkClass('career')}
 							href="/#career"
+							aria-label="Career"
+							aria-current={
+								activeSection === 'career'
+									? 'location'
+									: undefined
+							}
 						>
 							<span className="hidden md:inline">Career</span>
 							<svg
@@ -117,6 +142,12 @@ export default function Header() {
 						<Link
 							className={navLinkClass('project')}
 							href="/#project"
+							aria-label="Project"
+							aria-current={
+								activeSection === 'project'
+									? 'location'
+									: undefined
+							}
 						>
 							<span className="hidden md:inline">Project</span>
 							<svg
