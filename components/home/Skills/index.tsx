@@ -183,7 +183,7 @@ export default function Skills({ skills }: SkillsProps) {
 	return (
 		<section
 			id="skills"
-			className="w-[90%] mx-auto mt-10 rounded-xl box-border flex flex-col gap-5 p-5 bg-theme-sub/30 max-w-[120rem]"
+			className="w-[90%] mx-auto mt-10 rounded-xl box-border flex flex-col gap-5 p-5 bg-theme-sub/15 max-w-[120rem]"
 		>
 			<h2 className="text-4xl">SKILLS</h2>
 

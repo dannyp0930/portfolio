@@ -35,7 +35,7 @@ export default function Info({
 			{/* Bento Grid: mobile 1col, md 2col, lg 4col */}
 			<div className="grid grid-cols-1 gap-5 w-full md:grid-cols-2 lg:grid-cols-4">
 				{/* CONTACT — col-span-2, 중요도 높아 넓게 배치 */}
-				<div className="box-border flex flex-col p-6 bg-theme-sub/30 rounded-xl md:col-span-2 lg:col-span-2">
+				<div className="box-border flex flex-col p-6 bg-theme-sub/15 rounded-xl md:col-span-2 lg:col-span-2">
 					<div className="flex items-center gap-3 mb-4">
 						<span className="flex items-center justify-center w-9 h-9 rounded-lg bg-theme-sub/20 text-theme-sub shrink-0">
 							<FontAwesomeIcon
@@ -63,7 +63,7 @@ export default function Info({
 				</div>
 
 				{/* CAREER — col-span-2, 경력 개요도 핵심 정보 */}
-				<div className="box-border flex flex-col p-6 bg-theme-sub/30 rounded-xl md:col-span-2 lg:col-span-2">
+				<div className="box-border flex flex-col p-6 bg-theme-sub/15 rounded-xl md:col-span-2 lg:col-span-2">
 					<div className="flex items-center gap-3 mb-4">
 						<span className="flex items-center justify-center w-9 h-9 rounded-lg bg-theme-sub/20 text-theme-sub shrink-0">
 							<FontAwesomeIcon
@@ -106,7 +106,7 @@ export default function Info({
 				</div>
 
 				{/* EDUCATION — 일반 카드 */}
-				<div className="box-border flex flex-col p-6 bg-theme-sub/30 rounded-xl lg:col-span-2">
+				<div className="box-border flex flex-col p-6 bg-theme-sub/15 rounded-xl lg:col-span-2">
 					<div className="flex items-center gap-3 mb-4">
 						<span className="flex items-center justify-center w-9 h-9 rounded-lg bg-theme-sub/20 text-theme-sub shrink-0">
 							<FontAwesomeIcon
@@ -145,7 +145,7 @@ export default function Info({
 				</div>
 
 				{/* EXPERIENCE — 일반 카드 */}
-				<div className="box-border flex flex-col p-6 bg-theme-sub/30 rounded-xl lg:col-span-2">
+				<div className="box-border flex flex-col p-6 bg-theme-sub/15 rounded-xl lg:col-span-2">
 					<div className="flex items-center gap-3 mb-4">
 						<span className="flex items-center justify-center w-9 h-9 rounded-lg bg-theme-sub/20 text-theme-sub shrink-0">
 							<FontAwesomeIcon
@@ -184,7 +184,7 @@ export default function Info({
 				</div>
 
 				{/* LANGUAGE — 작은 카드 */}
-				<div className="box-border flex flex-col p-6 bg-theme-sub/30 rounded-xl lg:col-span-2">
+				<div className="box-border flex flex-col p-6 bg-theme-sub/15 rounded-xl lg:col-span-2">
 					<div className="flex items-center gap-3 mb-4">
 						<span className="flex items-center justify-center w-9 h-9 rounded-lg bg-theme-sub/20 text-theme-sub shrink-0">
 							<FontAwesomeIcon
@@ -217,7 +217,7 @@ export default function Info({
 				</div>
 
 				{/* CERTIFICATE — 작은 카드 */}
-				<div className="box-border flex flex-col p-6 bg-theme-sub/30 rounded-xl lg:col-span-2">
+				<div className="box-border flex flex-col p-6 bg-theme-sub/15 rounded-xl lg:col-span-2">
 					<div className="flex items-center gap-3 mb-4">
 						<span className="flex items-center justify-center w-9 h-9 rounded-lg bg-theme-sub/20 text-theme-sub shrink-0">
 							<FontAwesomeIcon

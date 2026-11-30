@@ -16,7 +16,7 @@ export default async function RootLayout({
 }>) {
 	return (
 		<html lang="ko">
-			<body className="bg-peach-fuzz">
+			<body className="bg-theme">
 				<AuthProvider>
 					<main>
 						<LayoutWrapper>{children}</LayoutWrapper>

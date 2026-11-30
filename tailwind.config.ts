@@ -15,9 +15,9 @@ export default {
 				parisienne: ['Parisienne', 'serif', 'sans-serif'],
 			},
 			colors: {
-				theme: '#ffdab9',
-				'theme-sub': '#522a28',
-				'peach-fuzz': '#ffdab9',
+				theme: '#f4f1e8',
+				'theme-sub': '#282a24',
+				'portfolio-olive': '#46523d',
 				'pale-beige': '#f5f5dc',
 				linen: '#faf0e6',
 				background: 'hsl(var(--background))',

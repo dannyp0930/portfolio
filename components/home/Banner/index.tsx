@@ -63,10 +63,8 @@ export default function Banner({ intro }: BannerProps) {
 					href={intro.resumeFileUrl}
 					target="_blank"
 					rel="noopener noreferrer"
-					className="z-20 inline-flex items-center gap-2 px-6 py-3 rounded-full font-semibold text-sm tracking-wide
-						bg-theme text-theme-sub border-2 border-theme
-						hover:bg-theme-sub/10 hover:text-theme-sub
-						transition-all duration-300 shadow-lg hover:shadow-theme/40"
+					className="z-20 inline-flex items-center gap-2 rounded-full bg-portfolio-olive px-6 py-3 text-sm font-semibold tracking-wide text-theme shadow-lg
+						transition hover:brightness-90 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-theme-sub"
 				>
 					<FontAwesomeIcon icon={faDownload} className="w-4 h-4" />
 					Resume
@@ -74,7 +72,7 @@ export default function Banner({ intro }: BannerProps) {
 			)}
 
 			{/* 스크롤 다운 인디케이터 */}
-			<div className="absolute bottom-8 left-1/2 -translate-x-1/2 z-20 flex flex-col items-center gap-1 text-white">
+			<div className="absolute bottom-8 left-1/2 z-20 flex -translate-x-1/2 flex-col items-center gap-1 rounded-full bg-theme px-3 py-2 text-theme-sub">
 				<span className="text-xs tracking-widest uppercase">
 					Scroll
 				</span>
