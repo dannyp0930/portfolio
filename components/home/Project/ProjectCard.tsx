@@ -65,7 +65,7 @@ export default function ProjectCard({
 					<p className="text-sm leading-relaxed break-keep text-foreground/80">
 						{project.intro}
 					</p>
-					<p className="text-xs text-foreground/50 tabular-nums">
+					<p className="text-xs text-muted-foreground tabular-nums">
 						{portfolioDate(project.startDate, 'YYYY.MM.DD')} ~{' '}
 						{project.endDate &&
 							portfolioDate(project.endDate, 'YYYY.MM.DD')}
@@ -74,7 +74,7 @@ export default function ProjectCard({
 				<div className="flex items-center gap-5 xl:gap-12">
 					{project.github && (
 						<a
-							className="w-12 h-12 text-theme-sub rounded hover:scale-110 hover:text-theme transition-all duration-150 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-theme-sub"
+							className="w-12 h-12 text-theme-sub rounded hover:scale-110 hover:text-portfolio-olive transition duration-150 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-theme-sub"
 							href={project.github}
 							target="_blank"
 							rel="noopener noreferrer"
@@ -88,7 +88,7 @@ export default function ProjectCard({
 					)}
 					{project.homepage && (
 						<a
-							className="w-12 h-12 text-theme-sub rounded hover:scale-110 hover:text-theme transition-all duration-150 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-theme-sub"
+							className="w-12 h-12 text-theme-sub rounded hover:scale-110 hover:text-portfolio-olive transition duration-150 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-theme-sub"
 							href={project.homepage}
 							target="_blank"
 							rel="noopener noreferrer"
@@ -102,7 +102,7 @@ export default function ProjectCard({
 					)}
 					{project.notion && (
 						<a
-							className="w-12 h-12 text-theme-sub rounded hover:scale-110 hover:text-theme transition-all duration-150 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-theme-sub"
+							className="w-12 h-12 text-theme-sub rounded hover:scale-110 hover:text-portfolio-olive transition duration-150 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-theme-sub"
 							href={project.notion}
 							target="_blank"
 							rel="noopener noreferrer"
@@ -119,7 +119,7 @@ export default function ProjectCard({
 					)}
 					{project.hasProjectDetail && (
 						<button
-							className="w-12 h-12 text-theme-sub rounded hover:scale-110 hover:text-theme transition-all duration-150 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-theme-sub"
+							className="w-12 h-12 text-theme-sub rounded hover:scale-110 hover:text-portfolio-olive transition duration-150 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-theme-sub"
 							aria-label={`${project.title} 상세 정보 보기`}
 							onClick={() => setModalId(project.id)}
 						>

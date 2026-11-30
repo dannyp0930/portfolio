@@ -20,7 +20,7 @@ export default async function Career() {
 	return (
 		<section
 			id="career"
-			className="w-[90%] m-auto my-20 p-5 bg-theme-sub/30 rounded-xl max-w-[120rem]"
+			className="w-[90%] m-auto my-20 p-5 bg-theme-sub/15 rounded-xl max-w-[120rem]"
 		>
 			<h2 className="text-4xl">Career</h2>
 			<CareerList careers={careersWithDetails} />

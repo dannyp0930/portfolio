@@ -51,7 +51,7 @@ export default function Header() {
 
 	return (
 		<header className="fixed top-0 left-0 z-50 font-bold text-white w-full h-header underline-offset-4 flex flex-col">
-			<nav className="flex items-center justify-between w-[90%] h-3/4 m-auto px-4 md:px-12 bg-[var(--portfolio-bamboo)] rounded-full border border-white/10 shadow-lg">
+			<nav className="flex items-center justify-between w-[90%] h-3/4 m-auto px-4 md:px-12 bg-theme-sub rounded-full border border-white/10 shadow-lg">
 				<Link
 					className="inline-flex min-h-11 min-w-11 shrink-0 items-center justify-center gap-3 rounded-md font-parisienne focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-theme md:text-4xl lg:text-5xl"
 					href="/#banner"

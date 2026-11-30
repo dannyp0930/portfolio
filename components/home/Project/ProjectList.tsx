@@ -72,7 +72,7 @@ export default function ProjectList({ projects }: ProjectListPros) {
 	return (
 		<section
 			id="project"
-			className="m-auto my-20 p-5 rounded-xl bg-theme-sub/30 w-[90%] max-w-[120rem]"
+			className="m-auto my-20 p-5 rounded-xl bg-theme-sub/15 w-[90%] max-w-[120rem]"
 		>
 			{/* 헤더: 제목 + 뷰 전환 버튼 */}
 			<div className="flex items-center justify-between">

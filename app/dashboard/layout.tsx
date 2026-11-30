@@ -1,4 +1,4 @@
-import type { Metadata } from 'next';
+import type { Metadata, Viewport } from 'next';
 import DashboardShell from './DashboardShell';
 
 export const metadata: Metadata = {
@@ -6,13 +6,21 @@ export const metadata: Metadata = {
 	description: 'SH 포트폴리오 관리자 대시보드',
 	manifest: '/dashboard.webmanifest',
 	icons: {
-		icon: '/dashboard/icon.ico',
-		apple: '/icons/apple-icon-180x180.png',
+		icon: '/icon.svg',
+		apple: '/icons/bamboo-180.png',
 	},
+};
+
+export const viewport: Viewport = {
+	themeColor: '#ffffff',
 };
 
 export default function DashboardLayout({
 	children,
 }: Readonly<{ children: React.ReactNode }>) {
-	return <DashboardShell>{children}</DashboardShell>;
+	return (
+		<div className="min-h-svh bg-muted">
+			<DashboardShell>{children}</DashboardShell>
+		</div>
+	);
 }
