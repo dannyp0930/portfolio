@@ -141,6 +141,7 @@ function SkillComponent() {
 	function selectUpdateSkill(skill?: Skill) {
 		return (e: MouseEvent<HTMLButtonElement>) => {
 			e.preventDefault();
+			setNewImage(null);
 			if (skill) {
 				setUpdateSkillId(skill.id);
 				setUpdateSkill(skill);
