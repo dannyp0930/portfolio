@@ -5,12 +5,9 @@ import Project from '@/components/home/Project';
 import Career from '@/components/home/Career';
 import prisma from '@/lib/prisma';
 import { SKILL_CATEGORY } from '@/lib/constants';
-import recoveredMedia from '@/lib/recoveredMedia.json';
+import { resolveRecoveredMedia } from '@/lib/resolveRecoveredMedia';
 
 export const revalidate = 60;
-
-const recoveredUrls = new Map(Object.entries(recoveredMedia));
-const resolveMedia = (url: string) => recoveredUrls.get(url) ?? url;
 
 async function fetchData() {
 	try {
@@ -57,7 +54,7 @@ async function fetchData() {
 				}
 				acc[category].push({
 					...skill,
-					imageUrl: resolveMedia(skill.imageUrl),
+					imageUrl: resolveRecoveredMedia(skill.imageUrl),
 				});
 				return acc;
 			},
@@ -149,13 +146,13 @@ export default async function Home() {
 			<Banner
 				intro={{
 					...intro,
-					bannerImageUrl: resolveMedia(intro.bannerImageUrl),
+					bannerImageUrl: resolveRecoveredMedia(intro.bannerImageUrl),
 					bannerImageUrlTablet:
 						intro.bannerImageUrlTablet &&
-						resolveMedia(intro.bannerImageUrlTablet),
+						resolveRecoveredMedia(intro.bannerImageUrlTablet),
 					bannerImageUrlMobile:
 						intro.bannerImageUrlMobile &&
-						resolveMedia(intro.bannerImageUrlMobile),
+						resolveRecoveredMedia(intro.bannerImageUrlMobile),
 				}}
 			/>
 			<Info

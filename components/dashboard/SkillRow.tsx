@@ -5,6 +5,7 @@ import { ChangeEvent, Dispatch, MouseEvent, SetStateAction } from 'react';
 import ImageInput from '../common/ImageInput';
 import Image from 'next/image';
 import { ArrowDownFromLine, ArrowUpFromLine } from 'lucide-react';
+import { resolveRecoveredMedia } from '@/lib/resolveRecoveredMedia';
 
 export default function SkillRow({
 	idx,
@@ -148,7 +149,9 @@ export default function SkillRow({
 						<ImageInput
 							id={`image-${skill.id}`}
 							className="items-center justify-center"
-							imageUrl={updateSkill?.imageUrl}
+							imageUrl={resolveRecoveredMedia(
+								updateSkill?.imageUrl ?? ''
+							)}
 							onChange={setNewImage}
 							disabled={busy}
 							width={36}
@@ -194,7 +197,7 @@ export default function SkillRow({
 					<td>
 						<Image
 							className="m-auto"
-							src={skill.imageUrl}
+							src={resolveRecoveredMedia(skill.imageUrl)}
 							alt={skill.title}
 							width={36}
 							height={36}
