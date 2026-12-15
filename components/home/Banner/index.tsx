@@ -6,31 +6,34 @@ import BannerDescription from './BannerDescription';
 export default function Banner({ intro }: BannerProps) {
 	const common = { alt: 'banner' };
 	const {
-		props: { srcSet: desktop },
+		props: { src: desktop, srcSet: desktopSet },
 	} = getImageProps({
 		...common,
 		width: 1920,
 		height: 1080,
 		quality: 70,
 		src: intro.bannerImageUrl as string,
+		unoptimized: intro.bannerImageUrl?.startsWith('/recovered/'),
 	});
 	const {
-		props: { srcSet: tablet },
+		props: { src: tablet, srcSet: tabletSet },
 	} = getImageProps({
 		...common,
 		width: 800,
 		height: 1280,
 		quality: 70,
 		src: intro.bannerImageUrlTablet as string,
+		unoptimized: intro.bannerImageUrlTablet?.startsWith('/recovered/'),
 	});
 	const {
-		props: { srcSet: mobile },
+		props: { src: mobile, srcSet: mobileSet },
 	} = getImageProps({
 		...common,
 		width: 720,
 		height: 1280,
 		quality: 70,
 		src: intro.bannerImageUrlMobile as string,
+		unoptimized: intro.bannerImageUrlMobile?.startsWith('/recovered/'),
 	});
 
 	return (
@@ -40,11 +43,18 @@ export default function Banner({ intro }: BannerProps) {
 		>
 			{intro.bannerImageUrl && (
 				<picture className="absolute top-0 left-0 z-10 w-full h-full opacity-40">
-					<source media="(max-width: 768px)" srcSet={mobile} />
-					<source media="(max-width: 1279px)" srcSet={tablet} />
+					<source
+						media="(max-width: 768px)"
+						srcSet={mobileSet ?? mobile}
+					/>
+					<source
+						media="(max-width: 1279px)"
+						srcSet={tabletSet ?? tablet}
+					/>
 					<img
 						className="w-full h-full object-cover"
-						srcSet={desktop}
+						src={desktop}
+						srcSet={desktopSet}
 						alt={common.alt}
 					/>
 				</picture>

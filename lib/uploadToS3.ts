@@ -1,4 +1,17 @@
 import { S3Client, PutObjectCommand } from '@aws-sdk/client-s3';
+import { NextResponse } from 'next/server';
+
+export const isS3MediaEnabled = process.env.MEDIA_STORAGE === 's3';
+
+export function mediaUploadUnavailable() {
+	if (isS3MediaEnabled) return null;
+	return NextResponse.json(
+		{
+			error: '파일 업로드가 일시 중지됐습니다. 공개 파일은 저장소 public 폴더를 통해 배포해 주세요.',
+		},
+		{ status: 503 }
+	);
+}
 
 const s3Client = new S3Client({
 	region: process.env.AWS_REGION,
@@ -13,6 +26,7 @@ export default async function uploadToS3(
 	dir: string,
 	fileName: string
 ) {
+	if (!isS3MediaEnabled) throw new Error('S3 media uploads are disabled');
 	try {
 		const mode = process.env.NODE_ENV ?? 'development';
 		const extension = fileName.split('.').pop()?.toLowerCase();

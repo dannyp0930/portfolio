@@ -1,7 +1,7 @@
 import { NextRequest, NextResponse } from 'next/server';
 import { revalidatePath } from 'next/cache';
 import { isAdmin } from '@/lib/isAdmin';
-import uploadToS3 from '@/lib/uploadToS3';
+import uploadToS3, { mediaUploadUnavailable } from '@/lib/uploadToS3';
 import deleteFromS3 from '@/lib/deleteFromS3';
 import prisma from '@/lib/prisma';
 
@@ -14,6 +14,10 @@ export async function PUT(req: NextRequest) {
 	const banner = formData.get('banner') as File;
 	const bannerTablet = formData.get('bannerTablet') as File;
 	const bannerMobile = formData.get('bannerMobile') as File;
+	if (resume || banner || bannerTablet || bannerMobile) {
+		const unavailable = mediaUploadUnavailable();
+		if (unavailable) return unavailable;
+	}
 	const data = Object.fromEntries(formData.entries());
 	let newResumeFileUrl: string | null = null;
 	let existingResumeFileUrl: string | null = null;

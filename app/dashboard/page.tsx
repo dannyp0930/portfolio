@@ -95,6 +95,18 @@ export default function Dashboard() {
 		}
 	}
 
+	const hasSelectedFiles = Boolean(
+		resume || banner || bannerTablet || bannerMobile
+	);
+
+	function clearSelectedFiles() {
+		setResume(null);
+		setBanner(null);
+		setBannerTablet(null);
+		setBannerMobile(null);
+		setAttachmentVersion((current) => current + 1);
+	}
+
 	async function handleSubmit(values: z.infer<typeof formSchema>) {
 		try {
 			const body = {
@@ -110,12 +122,8 @@ export default function Dashboard() {
 			} = await formInstance.put('/intro', body);
 			if (status === 200) {
 				toast.success(message);
-				if (resume || banner || bannerTablet || bannerMobile) {
-					setResume(null);
-					setBanner(null);
-					setBannerTablet(null);
-					setBannerMobile(null);
-					setAttachmentVersion((current) => current + 1);
+				if (hasSelectedFiles) {
+					clearSelectedFiles();
 					await refreshAttachments();
 				}
 			}
@@ -275,6 +283,15 @@ export default function Dashboard() {
 								onChange={setBannerMobile}
 							/>
 						</div>
+						{hasSelectedFiles && (
+							<Button
+								type="button"
+								variant="outline"
+								onClick={clearSelectedFiles}
+							>
+								첨부 파일 선택 해제
+							</Button>
+						)}
 						<h4>포트폴리오 메일</h4>
 						<FormField
 							control={form.control}
