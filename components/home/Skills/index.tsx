@@ -78,17 +78,17 @@ function SkillCard({ skill, delay }: { skill: Skill; delay: number }) {
 			<>
 				<div
 					ref={cardRef}
-					className="relative cursor-pointer bg-card p-4 rounded-lg hover:-translate-y-2 transition-transform duration-200 flex flex-col items-center gap-2"
+					className="relative cursor-pointer bg-card p-4 px-2 rounded-lg hover:-translate-y-2 transition-transform duration-200 flex flex-col items-center gap-2"
 					onClick={() => setSheetOpen(true)}
 				>
 					<Image
-						className="object-contain w-full h-full"
-						width={150}
-						height={150}
+						className="size-12 shrink-0 rounded-xl bg-theme/70 object-contain p-2.5"
+						width={48}
+						height={48}
 						src={skill.imageUrl}
 						alt={skill.title}
 					/>
-					<p className="text-center text-xs truncate w-full">
+					<p className="line-clamp-2 min-h-8 w-full break-words text-center text-xs">
 						{skill.title}
 					</p>
 				</div>
@@ -99,9 +99,9 @@ function SkillCard({ skill, delay }: { skill: Skill; delay: number }) {
 						</SheetTitle>
 						<div className="flex items-center gap-4 mb-4">
 							<Image
-								className="object-contain"
-								width={52}
-								height={52}
+								className="size-12 shrink-0 rounded-xl bg-theme/70 object-contain p-2.5"
+								width={48}
+								height={48}
 								src={skill.imageUrl}
 								alt={skill.title}
 							/>
@@ -128,16 +128,16 @@ function SkillCard({ skill, delay }: { skill: Skill; delay: number }) {
 			<TooltipTrigger asChild>
 				<div
 					ref={cardRef}
-					className="relative cursor-pointer bg-card p-4 rounded-lg hover:-translate-y-2 transition-transform duration-200 flex flex-col items-center gap-2"
+					className="relative cursor-pointer bg-card p-4 rounded-lg hover:-translate-y-2 transition-transform duration-200 flex flex-col items-center gap-2 lg:px-1 xl:px-3"
 				>
 					<Image
-						className="object-contain w-full h-full"
-						width={150}
-						height={150}
+						className="size-12 shrink-0 rounded-xl bg-theme/70 object-contain p-2.5"
+						width={48}
+						height={48}
 						src={skill.imageUrl}
 						alt={skill.title}
 					/>
-					<p className="text-center text-xs truncate w-full">
+					<p className="line-clamp-2 min-h-8 w-full break-words text-center text-xs">
 						{skill.title}
 					</p>
 				</div>
@@ -211,7 +211,7 @@ export default function Skills({ skills }: SkillsProps) {
 					{/* 탭 콘텐츠 */}
 					{Object.entries(tabSkillMap).map(([tab, skillList]) => (
 						<TabsContent key={tab} value={tab}>
-							<div className="grid items-center grid-cols-3 gap-4 md:grid-cols-6 lg:grid-cols-12 mt-4">
+							<div className="grid items-center grid-cols-3 gap-4 md:grid-cols-6 lg:grid-cols-10 xl:grid-cols-11 mt-4">
 								{skillList.map((skill, idx) => (
 									<SkillCard
 										key={skill.id}
