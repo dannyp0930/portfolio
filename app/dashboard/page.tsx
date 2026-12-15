@@ -21,6 +21,7 @@ import { Input } from '@/components/ui/input';
 import { Label } from '@/components/ui/label';
 import { Textarea } from '@/components/ui/textarea';
 import { formInstance, instance } from '@/app/api/instance';
+import { resolveRecoveredMedia } from '@/lib/resolveRecoveredMedia';
 import { zodResolver } from '@hookform/resolvers/zod';
 import { useForm } from 'react-hook-form';
 import { toast } from 'sonner';
@@ -59,9 +60,9 @@ export default function Dashboard() {
 
 	const setAttachmentUrls = useCallback((data: Intro | null) => {
 		setResumeUrl(data?.resumeFileUrl ?? '');
-		setBannerUrl(data?.bannerImageUrl ?? '');
-		setBannerUrlTablet(data?.bannerImageUrlTablet ?? '');
-		setBannerUrlMobile(data?.bannerImageUrlMobile ?? '');
+		setBannerUrl(resolveRecoveredMedia(data?.bannerImageUrl ?? ''));
+		setBannerUrlTablet(resolveRecoveredMedia(data?.bannerImageUrlTablet ?? ''));
+		setBannerUrlMobile(resolveRecoveredMedia(data?.bannerImageUrlMobile ?? ''));
 	}, []);
 
 	const getIntro = useCallback(
