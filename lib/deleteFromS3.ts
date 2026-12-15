@@ -1,4 +1,5 @@
 import { DeleteObjectCommand, S3Client } from '@aws-sdk/client-s3';
+import { isS3MediaEnabled } from '@/lib/uploadToS3';
 
 const s3Client = new S3Client({
 	region: process.env.AWS_REGION,
@@ -9,6 +10,7 @@ const s3Client = new S3Client({
 });
 
 export default async function deleteFromS3(fileUrl: string) {
+	if (!isS3MediaEnabled || fileUrl.startsWith('/')) return;
 	try {
 		const url = new URL(fileUrl);
 		const key = decodeURIComponent(url.pathname.substring(1));

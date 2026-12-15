@@ -5,8 +5,12 @@ import Project from '@/components/home/Project';
 import Career from '@/components/home/Career';
 import prisma from '@/lib/prisma';
 import { SKILL_CATEGORY } from '@/lib/constants';
+import recoveredMedia from '@/lib/recoveredMedia.json';
 
 export const revalidate = 60;
+
+const recoveredUrls = new Map(Object.entries(recoveredMedia));
+const resolveMedia = (url: string) => recoveredUrls.get(url) ?? url;
 
 async function fetchData() {
 	try {
@@ -51,7 +55,10 @@ async function fetchData() {
 				if (!acc[category]) {
 					acc[category] = [];
 				}
-				acc[category].push(skill);
+				acc[category].push({
+					...skill,
+					imageUrl: resolveMedia(skill.imageUrl),
+				});
 				return acc;
 			},
 			{} as Record<string, typeof skills>
@@ -139,7 +146,18 @@ export default async function Home() {
 
 	return (
 		<article>
-			<Banner intro={intro} />
+			<Banner
+				intro={{
+					...intro,
+					bannerImageUrl: resolveMedia(intro.bannerImageUrl),
+					bannerImageUrlTablet:
+						intro.bannerImageUrlTablet &&
+						resolveMedia(intro.bannerImageUrlTablet),
+					bannerImageUrlMobile:
+						intro.bannerImageUrlMobile &&
+						resolveMedia(intro.bannerImageUrlMobile),
+				}}
+			/>
 			<Info
 				contacts={contacts}
 				educations={educations}

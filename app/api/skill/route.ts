@@ -1,7 +1,7 @@
 import { NextRequest, NextResponse } from 'next/server';
 import { revalidatePath } from 'next/cache';
 import { isAdmin } from '@/lib/isAdmin';
-import uploadToS3 from '@/lib/uploadToS3';
+import uploadToS3, { mediaUploadUnavailable } from '@/lib/uploadToS3';
 import deleteFromS3 from '@/lib/deleteFromS3';
 import prisma from '@/lib/prisma';
 import { SKILL_CATEGORY } from '@/lib/constants';
@@ -10,6 +10,8 @@ export async function POST(req: NextRequest) {
 	if (!(await isAdmin(req))) {
 		return NextResponse.json({ error: 'Forbidden' }, { status: 403 });
 	}
+	const unavailable = mediaUploadUnavailable();
+	if (unavailable) return unavailable;
 	const formData = await req.formData();
 	const image = formData.get('image') as File;
 	const data = Object.fromEntries(formData.entries());
@@ -52,6 +54,10 @@ export async function PUT(req: NextRequest) {
 	}
 	const formData = await req.formData();
 	const image = formData.get('image') as File | null;
+	if (image) {
+		const unavailable = mediaUploadUnavailable();
+		if (unavailable) return unavailable;
+	}
 	const data = Object.fromEntries(formData.entries());
 	let newImageUrl: string | null = null;
 	let existingImageUrl: string | null = null;
@@ -279,9 +285,6 @@ export async function DELETE(req: NextRequest) {
 		return NextResponse.json({ message: 'OK' }, { status: 200 });
 	} catch (err) {
 		console.error('[skill]', err);
-		if (imageUrl) {
-			await uploadToS3(Buffer.from(''), 'skill', imageUrl);
-		}
 		return NextResponse.json(
 			{ error: 'Something went wrong' },
 			{ status: 500 }

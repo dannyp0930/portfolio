@@ -1,6 +1,6 @@
 import deleteFromS3 from '@/lib/deleteFromS3';
 import { isAdmin } from '@/lib/isAdmin';
-import uploadToS3 from '@/lib/uploadToS3';
+import uploadToS3, { mediaUploadUnavailable } from '@/lib/uploadToS3';
 import { NextRequest, NextResponse } from 'next/server';
 import { revalidatePath } from 'next/cache';
 import prisma from '@/lib/prisma';
@@ -9,6 +9,8 @@ export async function POST(req: NextRequest) {
 	if (!(await isAdmin(req))) {
 		return NextResponse.json({ error: 'Forbidden' }, { status: 403 });
 	}
+	const unavailable = mediaUploadUnavailable();
+	if (unavailable) return unavailable;
 	const formData = await req.formData();
 	const image = formData.get('image') as File;
 	const id = formData.get('id') as string;
@@ -48,6 +50,8 @@ export async function PUT(req: NextRequest) {
 	if (!(await isAdmin(req))) {
 		return NextResponse.json({ error: 'Forbidden' }, { status: 403 });
 	}
+	const unavailable = mediaUploadUnavailable();
+	if (unavailable) return unavailable;
 	const formData = await req.formData();
 	const image = formData.get('image') as File;
 	const id = Number(formData.get('id') as string);
